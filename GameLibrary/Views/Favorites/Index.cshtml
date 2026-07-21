@@ -1,0 +1,31 @@
+﻿@model IEnumerable<GameLibrary.Models.Game>
+
+<h2>Улюблені ігри</h2>
+
+@if (!Model.Any())
+{
+    <p>У вас ще немає улюблених ігор.</p>
+}
+else
+{
+    <form asp-action="Clear" method="post">
+        <button type="submit">Очистити список</button>
+    </form>
+
+    <div class="games-grid">
+        @foreach (var game in Model)
+        {
+            <div class="game-card">
+                <h3>@game.Title</h3>
+                <p>@Html.StarRating(game)</p>
+
+                <form asp-action="Remove" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="@game.Id" />
+                    <button type="submit">Прибрати</button>
+                </form>
+
+                <a asp-controller="Games" asp-action="Details" asp-route-id="@game.Id">Деталі</a>
+            </div>
+        }
+    </div>
+}

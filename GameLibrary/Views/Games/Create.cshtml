@@ -1,0 +1,16 @@
+﻿@model GameLibrary.Models.Game
+@{
+    ViewData["Title"] = "Додати гру";
+}
+
+<h2>Додати нову гру</h2>
+
+<form asp-action="Create" method="post">
+    @Html.Partial("_GameForm", Model)
+    <button type="submit">Зберегти</button>
+    <a asp-action="Index">Скасувати</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewData["Title"] - Бібліотека ігор</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    @RenderSection("Head", required: false)
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                Бібліотека ігор
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a asp-controller="Games" asp-action="Index">Ігри</a></li>
+                <li><a asp-controller="Favorites" asp-action="Index">Улюблені</a></li>
+                <li><a asp-controller="Home" asp-action="About">Про систему</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p>&copy; @DateTime.Now.Year - Бібліотека ігор</p>
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

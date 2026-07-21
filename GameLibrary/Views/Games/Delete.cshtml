@@ -1,0 +1,14 @@
+﻿@model GameLibrary.Models.Game
+@{
+    ViewData["Title"] = "Видалити гру";
+}
+
+<h2>Видалити гру</h2>
+
+<p>Ви впевнені, що хочете видалити <strong>@Model.Title</strong>?</p>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Так, видалити</button>
+    <a asp-action="Index">Скасувати</a>
+</form>

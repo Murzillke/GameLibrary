@@ -1,0 +1,64 @@
+﻿@model GameLibrary.Models.Game
+@{
+    ViewData["Title"] = "Деталі гри";
+}
+
+<div class="details-card">
+    <h2 class="details-title">@Model.Title</h2>
+
+    <div class="details-meta">
+        <div class="details-row">
+            <span class="details-label">Жанр:</span>
+            <span class="details-value">@Model.Genre?.Name</span>
+        </div>
+
+        <div class="details-row">
+            <span class="details-label">Платформа:</span>
+            <span class="details-value">@Model.Platform</span>
+        </div>
+
+        <div class="details-row">
+            <span class="details-label">Рік виходу:</span>
+            <span class="details-value">@Model.ReleaseYear</span>
+        </div>
+
+        <div class="details-row">
+            <span class="details-label">Розробник:</span>
+            <span class="details-value">@Model.Developer?.Name</span>
+        </div>
+
+        <div class="details-row">
+            <span class="details-label">Рейтинг:</span>
+            <span class="details-value">
+                @if (Model.Rating.HasValue)
+                {
+                    @Html.StarRating(Model)
+                }
+                else
+                {
+                    <span>Немає</span>
+                }
+            </span>
+        </div>
+    </div>
+
+    <div class="details-description">
+        <h4>Опис</h4>
+        <p>@Model.Description</p>
+    </div>
+
+    <div class="details-actions">
+        <form asp-controller="Favorites" asp-action="Add" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-primary">До улюблених</button>
+        </form>
+
+        <div class="details-links">
+            <a asp-action="Edit" asp-route-id="@Model.Id">Редагувати</a>
+            <span>|</span>
+            <a asp-action="Delete" asp-route-id="@Model.Id">Видалити</a>
+            <span>|</span>
+            <a asp-action="Index">Повернутись</a>
+        </div>
+    </div>
+</div>

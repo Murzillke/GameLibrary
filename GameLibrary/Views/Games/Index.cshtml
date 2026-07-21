@@ -1,0 +1,108 @@
+﻿@model IEnumerable<GameLibrary.Models.Game>
+@{
+    ViewData["Title"] = "Список ігор";
+    string search = ViewBag.Search as string ?? "";
+    int? selectedGenreId = ViewBag.SelectedGenreId as int?;
+    string selectedSort = ViewBag.Sort as string ?? "";
+    var genres = ViewBag.Genres;
+}
+
+<h2>Список ігор</h2>
+
+<form method="get" class="filter-form mb-3">
+    <input type="text" name="search" value="@search" placeholder="Пошук за назвою або розробником" />
+
+    <select name="genreId">
+        <option value="">Всі жанри</option>
+        @foreach (var g in genres)
+        {
+            if (selectedGenreId.HasValue && g.Value == selectedGenreId.Value.ToString())
+            {
+                <option value="@g.Value" selected>@g.Text</option>
+            }
+            else
+            {
+                <option value="@g.Value">@g.Text</option>
+            }
+        }
+    </select>
+
+    <select name="sort">
+        @if (selectedSort == "")
+        {
+            <option value="" selected>За назвою (А-Я)</option>
+        }
+        else
+        {
+            <option value="">За назвою (А-Я)</option>
+        }
+
+        @if (selectedSort == "title_desc")
+        {
+            <option value="title_desc" selected>За назвою (Я-А)</option>
+        }
+        else
+        {
+            <option value="title_desc">За назвою (Я-А)</option>
+        }
+
+        @if (selectedSort == "year_asc")
+        {
+            <option value="year_asc" selected>За роком ↑</option>
+        }
+        else
+        {
+            <option value="year_asc">За роком ↑</option>
+        }
+
+        @if (selectedSort == "year_desc")
+        {
+            <option value="year_desc" selected>За роком ↓</option>
+        }
+        else
+        {
+            <option value="year_desc">За роком ↓</option>
+        }
+
+        @if (selectedSort == "rating_asc")
+        {
+            <option value="rating_asc" selected>За рейтингом ↑</option>
+        }
+        else
+        {
+            <option value="rating_asc">За рейтингом ↑</option>
+        }
+
+        @if (selectedSort == "rating_desc")
+        {
+            <option value="rating_desc" selected>За рейтингом ↓</option>
+        }
+        else
+        {
+            <option value="rating_desc">За рейтингом ↓</option>
+        }
+    </select>
+
+    <button type="submit">Фільтрувати</button>
+    <a asp-action="Index">Очистити</a>
+</form>
+
+<p>Кількість ігор: @Model.Count()</p>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Додати гру</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>Ігор не знайдено.</p>
+}
+else
+{
+    <div class="games-grid">
+        @foreach (var game in Model)
+        {
+            @Html.Partial("_GameCard", game)
+        }
+    </div>
+}

@@ -1,0 +1,24 @@
+﻿@model GameLibrary.Models.Game
+
+<div class="game-card">
+    <h3>@Model.Title</h3>
+    <p><strong>Жанр:</strong> @Model.Genre?.Name</p>
+    <p><strong>Платформа:</strong> @Model.Platform</p>
+    <p><strong>Рік:</strong> @Model.ReleaseYear</p>
+
+    @if (Model.Rating.HasValue)
+    {
+        <p>@Html.StarRating(Model)</p>
+    }
+
+    <p>@Model.Description</p>
+
+    <div>
+        <a asp-controller="Games" asp-action="Details" asp-route-id="@Model.Id">Деталі</a>
+
+        <form asp-controller="Favorites" asp-action="Add" method="post" style="display:inline;">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit">❤️</button>
+        </form>
+    </div>
+</div>
